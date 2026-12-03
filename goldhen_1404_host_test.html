@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GoldHEN 14.04 Host — Test UI</title>
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#111827;--panel2:#0d1421;--line:#263449;--text:#eef4ff;--muted:#9aabc2;--blue:#42a5ff;--cyan:#53e0df;--amber:#ffc66d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17345c 0,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#267bff,#53e0df);display:grid;place-items:center;color:#06101e;font-weight:900;font-size:22px}
+h1{font-size:clamp(22px,4vw,32px);margin:0;letter-spacing:.2px}.sub{color:var(--muted);font-size:13px}.pill{border:1px solid #315071;color:#9fd2ff;background:#10243b;padding:7px 11px;border-radius:999px;font-size:12px}
+.hero{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#14243a,#101827 60%,#101522);box-shadow:0 18px 60px #0005}
+.hero h2{font-size:23px;margin:0 0 5px}.hero p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}@media(max-width:700px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:19px}.card h3{margin:0 0 13px;font-size:16px}
+.status{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #202c3d}.status:last-child{border:0}.muted{color:var(--muted)}.value{font-weight:650}
+select,button{font:inherit;border-radius:10px;padding:11px 13px;border:1px solid #34465f;background:#0b1320;color:var(--text)}
+select{width:100%;margin-top:8px}button{cursor:pointer;font-weight:650;background:linear-gradient(135deg,#247ce8,#1763bd);border:0}button.secondary{background:#182538;border:1px solid #34465f}button:focus,select:focus{outline:2px solid var(--cyan);outline-offset:2px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.notice{margin-top:16px;padding:13px 15px;border:1px solid #66512b;background:#2a2113;color:#ffdda0;border-radius:12px;font-size:13px}
+.log{background:#070c14;border:1px solid #202c3d;border-radius:12px;padding:12px;min-height:148px;max-height:230px;overflow:auto;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#a9c9e8;white-space:pre-wrap}
+.footer{margin-top:20px;text-align:center;color:#71839b;font-size:12px}
+.tag{font-size:11px;color:#9fe8e3;border:1px solid #28615f;border-radius:6px;padding:3px 7px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">GH</div><div><h1>GoldHEN Host</h1><div class="sub">PS4 browser test interface · community-style UI</div></div></div>
+    <span class="pill">LOCAL TEST BUILD · v0.1</span>
+  </header>
+
+  <section class="hero">
+    <h2>Welcome to GoldHEN Host</h2>
+    <p>A lightweight PS4 browser-facing diagnostic page for interface and compatibility testing.</p>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h3>Console information</h3>
+      <div class="status"><span class="muted">Browser</span><span class="value" id="browser">Checking…</span></div>
+      <div class="status"><span class="muted">Platform</span><span class="value" id="platform">Checking…</span></div>
+      <div class="status"><span class="muted">Firmware test target</span><span class="value">9.00–14.04</span></div>
+      <label class="muted" for="firmware">Select firmware for UI testing</label>
+      <select id="firmware">
+        <option value="14.04" selected>14.04</option>
+        <option value="14.02">14.02</option>
+        <option value="14.00">14.00</option>
+        <option value="13.xx">13.xx</option>
+        <option value="Other">Other / unknown</option>
+      </select>
+      <div class="actions"><button id="check">Run compatibility checks</button></div>
+    </section>
+
+    <section class="card">
+      <h3>GoldHEN payload</h3>
+      <div class="status"><span class="muted">Payload status</span><span class="tag">NOT LOADED</span></div>
+      <div class="status"><span class="muted">Exploit chain</span><span class="value">Not configured</span></div>
+      <div class="status"><span class="muted">Payload delivery</span><span class="value">Disabled</span></div>
+      <p class="muted" style="font-size:13px">This build intentionally contains no exploit, kernel code, or payload sender. It cannot jailbreak a console.</p>
+      <div class="actions"><button class="secondary" id="diag">Run UI diagnostics</button></div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:16px">
+    <h3>Diagnostic console</h3>
+    <div class="log" id="log" role="log" aria-live="polite">[ready] GoldHEN Host test interface loaded.
+[info] No exploit or payload has been loaded.</div>
+    <div class="actions"><button class="secondary" id="clear">Clear log</button></div>
+  </section>
+
+  <div class="notice"><strong>Compatibility note:</strong> A webpage URL by itself cannot add firmware support. A real GoldHEN launch requires a verified, firmware-compatible exploit chain. This page only tests the host UI and browser-side diagnostics.</div>
+  <div class="footer">Unofficial community test interface · Not affiliated with Sony or the GoldHEN developers</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const log = (msg) => {
+  const t = new Date().toLocaleTimeString();
+  $('log').textContent += `\n[${t}] ${msg}`;
+  $('log').scrollTop = $('log').scrollHeight;
+};
+const ua = navigator.userAgent || '';
+$('browser').textContent = /PlayStation 4/i.test(ua) ? 'PS4 browser' : 'Standard browser';
+$('platform').textContent = /PlayStation 4/i.test(ua) ? 'PlayStation 4' : (navigator.platform || 'Unknown');
+$('check').addEventListener('click', () => {
+  const fw = $('firmware').value;
+  log(`Selected test target: firmware ${fw}.`);
+  log('Browser JavaScript is available.');
+  log('Host UI check: PASS.');
+  log('Exploit compatibility: NOT TESTED — no exploit chain is included.');
+  log('Payload delivery: DISABLED.');
+});
+$('diag').addEventListener('click', () => {
+  log(`User agent: ${ua || 'unavailable'}`);
+  log(`Viewport: ${window.innerWidth} × ${window.innerHeight}`);
+  log(`Online status: ${navigator.onLine ? 'online' : 'offline'}`);
+  log('UI diagnostics complete. No console exploit was run.');
+});
+$('clear').addEventListener('click', () => $('log').textContent = '[ready] Log cleared.');
+</script>
+</body>
+</html>
